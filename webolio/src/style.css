@@ -1,0 +1,377 @@
+/* --- Cài đặt chung & Biến --- */
+:root {
+    --pixel-font: 'Press Start 2P', cursive;
+    --text-color: #FFFFFF;
+    --bg-color: #1a1a2e;
+    --primary-color: #e94560;
+    --gradient-start: #2c0f38;
+    --gradient-end: #ff8c00;
+    --border-pixel: 4px solid #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    overflow-x: hidden; /* Ngăn cuộn ngang không cần thiết */
+}
+
+/* --- Helper Class để ẩn hiện --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Header / Menu điều hướng --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    padding: 15px 5%;
+    z-index: 1000;
+    transition: transform 0.4s ease-in-out;
+    border-bottom: var(--border-pixel);
+    box-shadow: 0 4px 0 #000;
+}
+
+header.header-hidden {
+    transform: translateY(-100%);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--pixel-font);
+    font-size: 24px;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 2px 2px #000;
+    transition: transform 0.2s ease, text-shadow 0.2s ease;
+}
+
+.logo:hover {
+    transform: rotate(-5deg) scale(1.1);
+    text-shadow: 3px 3px var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    font-family: var(--pixel-font);
+    font-size: 14px;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: transform 0.2s ease, background-color 0.2s, color 0.2s;
+    display: block;
+}
+
+nav ul li a:hover {
+    transform: translateY(-4px);
+    background-color: var(--text-color);
+    color: var(--gradient-start);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 20px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-4px);
+    color: #f0e68c;
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(44, 15, 56, 0.9);
+    min-width: 200px;
+    border: var(--border-pixel);
+    border-top: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    padding: 12px 16px;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--gradient-end);
+    color: #000;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Cấu trúc các Section --- */
+section {
+    min-height: 100vh;
+    padding: 120px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated; 
+}
+
+/* --- Hiệu ứng nền mờ dần cho từng Section --- */
+section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Đặt lớp nền nằm sau nội dung */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0; /* Mặc định là mờ */
+    transition: opacity 1.5s ease-in-out;
+}
+/* Gán ảnh nền cho lớp ::before của từng section */
+#home::before {
+    background-image: url('/image/home.jpg');
+}
+#projects::before {
+    background-image: url('/image/project.jpg');
+}
+#about::before {
+    background-image: url('/image/about.jpg');
+}
+#contact::before {
+    background-image: url('/image/contact.jpg');
+}
+
+/* Khi section có class 'visible', làm cho nền hiện ra */
+section.visible::before {
+    opacity: 1;
+}
+
+/* Hiệu ứng mờ dần khi cuộn */
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Section: Home --- */
+#home .home-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    gap: 40px;
+    z-index: 2;
+}
+
+#home .home-text h1 {
+    font-family: var(--pixel-font);
+    font-size: 7vw; /* Kích thước chữ to, co giãn theo màn hình */
+    color: #fff;
+    text-shadow: 5px 5px #000;
+    margin-bottom: 20px;
+}
+
+#home .home-text p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    background-color: rgba(0,0,0,0.5);
+    padding: 15px;
+    border: var(--border-pixel);
+}
+
+#home .home-image img {
+    max-width: 300px;
+    border-radius: 50%;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 var(--gradient-end);
+    image-rendering: pixelated;
+}
+
+/* --- Section: Projects --- */
+#projects h2 {
+    font-family: var(--pixel-font);
+    font-size: 3rem;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px #000;
+}
+.projects-container {
+    display: flex;
+    gap: 30px;
+    width: 90%;
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    padding-bottom: 20px; /* Thêm không gian cho thanh cuộn */
+    scrollbar-color: var(--gradient-end) var(--gradient-start);
+    scrollbar-width: thin;
+}
+/* Style thanh cuộn cho Chrome/Safari */
+.projects-container::-webkit-scrollbar {
+    height: 12px;
+}
+.projects-container::-webkit-scrollbar-track {
+    background: var(--gradient-start);
+    border: 2px solid #000;
+}
+.projects-container::-webkit-scrollbar-thumb {
+    background-color: var(--gradient-end);
+    border: 2px solid #000;
+}
+
+.project-card {
+    flex: 0 0 320px; /* Thẻ không bị co lại, chiều rộng cố định */
+    background-color: rgba(10,10,20,0.7);
+    border: var(--border-pixel);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 8px 8px 0 var(--primary-color);
+}
+
+.project-image {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: var(--border-pixel);
+    image-rendering: pixelated;
+}
+.project-card h3 {
+    font-family: var(--pixel-font);
+    margin: 20px 0 10px;
+    color: var(--gradient-end);
+}
+.project-card p {
+    padding: 0 15px 20px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.project-card-link {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+/* --- Section: About & Contact (Cách điệu) --- */
+.about-content, .contact-content {
+    background-color: rgba(0,0,0,0.6);
+    padding: 40px;
+    border: var(--border-pixel);
+    max-width: 800px;
+    text-align: center;
+}
+
+#about h2, #contact h2 {
+    font-family: var(--pixel-font);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 3px 3px #000;
+}
+
+#about p, #contact p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.email-btn {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: var(--pixel-font);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 15px 25px;
+    text-decoration: none;
+    border: var(--border-pixel);
+    box-shadow: 4px 4px 0 #000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.email-btn:hover {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #0b0b1a;
+    border-top: var(--border-pixel);
+    font-size: 0.9rem;
+}
+footer p:first-child {
+    margin-bottom: 8px;
+}
+
+/* --- Nút Back to Top --- */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--gradient-end);
+    color: #000;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 20px;
+    text-decoration: none;
+    border: var(--border-pixel);
+    box-shadow: 4px 4px 0 #000;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#back-to-top.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
